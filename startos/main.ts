@@ -18,7 +18,7 @@ export const main = sdk.setupMain(async ({ effects, started }) => {
     'main',
   )
 
-  // change owner of '/home/node/.n8n' to the 'node' user/group, 
+  // change owner of '/home/node/.n8n' to the 'node' user/group,
   // need to do this from the root container and use uid/gid
   exec('chown -R 1000:1000 /media/startos/volumes/main')
 
@@ -30,8 +30,14 @@ export const main = sdk.setupMain(async ({ effects, started }) => {
       user: 'node',
       runAsInit: true,
       env: {
+        // https://docs.n8n.io/hosting/configuration/environment-variables
         DB_SQLITE_POOL_SIZE: '2',
         N8N_RUNNERS_ENABLED: 'true',
+        N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS: 'true',
+        N8N_HIDE_USAGE_PAGE: 'true',
+        N8N_VERSION_NOTIFICATIONS_ENABLED: 'false',
+        N8N_HIRING_BANNER_ENABLED: 'false',
+        N8N_DIAGNOSTICS_ENABLED: 'false', // note: this also disables 'Ask AI' in the Code node
       },
     },
     ready: {
