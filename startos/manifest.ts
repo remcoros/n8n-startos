@@ -1,5 +1,6 @@
 import { setupManifest } from '@start9labs/start-sdk'
 import { SDKImageInputSpec } from '@start9labs/start-sdk/base/lib/types/ManifestTypes'
+import { N8N_VERSION } from './install/versions'
 
 const BUILD = process.env.BUILD || ''
 
@@ -25,7 +26,7 @@ export const manifest = setupManifest({
     main: {
       arch: architectures,
       source: {
-        dockerTag: 'ghcr.io/n8n-io/n8n:1.108.2',
+        dockerTag: 'ghcr.io/n8n-io/n8n:' + N8N_VERSION,
       },
     } as SDKImageInputSpec,
   },

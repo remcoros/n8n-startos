@@ -8,3 +8,5 @@ export const v1_108_2 = VersionInfo.of({
     down: IMPOSSIBLE,
   },
 })
+
+export const N8N_VERSION = '1.108.2'
